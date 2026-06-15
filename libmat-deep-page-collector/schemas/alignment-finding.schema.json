@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lib-mat.local/schemas/libmat-deep-page-collector/alignment-finding.schema.json",
+  "title": "LibMat Demo Runtime Alignment Finding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "priority",
+    "layer",
+    "category",
+    "page_domain",
+    "component_state",
+    "real_system_evidence",
+    "comparison_evidence",
+    "finding",
+    "expected_behavior",
+    "actual_behavior",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^ALIGN-[0-9]{3,}$"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    "layer": {
+      "type": "string",
+      "enum": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "visual",
+        "interaction",
+        "data",
+        "protocol"
+      ]
+    },
+    "page_domain": {
+      "type": "string"
+    },
+    "component_state": {
+      "type": "string"
+    },
+    "real_system_evidence": {
+      "$ref": "#/$defs/evidencePaths"
+    },
+    "comparison_evidence": {
+      "$ref": "#/$defs/evidencePaths"
+    },
+    "finding": {
+      "type": "string"
+    },
+    "expected_behavior": {
+      "type": "string"
+    },
+    "actual_behavior": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "aligned",
+        "missing",
+        "wrong",
+        "partially_aligned",
+        "over_implemented_without_evidence",
+        "intentionally_mocked",
+        "unverified_gap"
+      ]
+    },
+    "mock_status": {
+      "type": "string",
+      "enum": [
+        "not_mocked",
+        "mocked_disclosed",
+        "mocked_undisclosed",
+        "unknown",
+        "not_applicable"
+      ]
+    },
+    "evidence_boundary": {
+      "type": "string"
+    },
+    "real_system_support": {
+      "type": "string"
+    },
+    "acceptable_for_demo": {
+      "type": "boolean"
+    },
+    "must_fix_before_runtime": {
+      "type": "boolean"
+    },
+    "recommended_fix": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "evidencePaths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    }
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lib-mat.local/schemas/libmat-deep-page-collector/run-contract.schema.json",
+  "title": "LibMat Deep Page Collector Run Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mode",
+    "requested_depth",
+    "scope",
+    "actions",
+    "outputs"
+  ],
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "baseline_capture",
+        "targeted_deep_dive",
+        "demo_runtime_alignment"
+      ]
+    },
+    "requested_depth": {
+      "$ref": "#/$defs/depthRange"
+    },
+    "orchestration_mode": {
+      "type": "string",
+      "enum": [
+        "main_agent_only",
+        "subagent_backed",
+        "sequential_fallback"
+      ]
+    },
+    "delegation_backend": {
+      "type": "string",
+      "enum": [
+        "codex_session",
+        "builtin_subagent",
+        "none"
+      ],
+      "default": "codex_session"
+    },
+    "worker_skill": {
+      "type": "string",
+      "enum": [
+        "codex-session-worker-delegation",
+        "builtin_subagent",
+        "none"
+      ],
+      "default": "codex-session-worker-delegation"
+    },
+    "worker_type": {
+      "type": "string",
+      "enum": [
+        "codex_cli_session",
+        "builtin_subagent",
+        "none"
+      ],
+      "default": "codex_cli_session"
+    },
+    "worker_timeout_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 3600
+    },
+    "isolation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "default",
+            "strict",
+            "strict_plus"
+          ],
+          "default": "default"
+        },
+        "root_dir_pattern": {
+          "type": "string"
+        },
+        "workspace_policy": {
+          "type": "string",
+          "enum": [
+            "shared_repo",
+            "per_worker_worktree",
+            "per_worker_copy",
+            "per_worker_worktree_or_copy"
+          ]
+        },
+        "storage_state_policy": {
+          "type": "string",
+          "enum": [
+            "none",
+            "copy",
+            "readonly_shared"
+          ]
+        },
+        "codex_home_policy": {
+          "type": "string",
+          "enum": [
+            "shared_default",
+            "per_worker_copy",
+            "per_worker_empty"
+          ],
+          "default": "shared_default"
+        },
+        "write_scope": {
+          "type": "string",
+          "enum": [
+            "output_dir_only"
+          ],
+          "default": "output_dir_only"
+        }
+      }
+    },
+    "archive": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "none",
+            "main_agent_verified_archive"
+          ],
+          "default": "none"
+        },
+        "subagents_dir": {
+          "type": "string",
+          "default": "subagents"
+        },
+        "archive_after_validation": {
+          "type": "boolean",
+          "default": true
+        },
+        "worker_direct_global_writes_allowed": {
+          "type": "boolean",
+          "const": false,
+          "default": false
+        }
+      }
+    },
+    "orchestration_reason": {
+      "type": "string"
+    },
+    "comparison_target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "none",
+            "prior_capture",
+            "original_system",
+            "generated_artifact",
+            "demo_html",
+            "runtime_ui",
+            "component_implementation",
+            "runtime_pack"
+          ]
+        },
+        "path_or_url": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "origins",
+        "targets"
+      ],
+      "properties": {
+        "origins": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url_or_route",
+              "purpose"
+            ],
+            "properties": {
+              "url_or_route": {
+                "type": "string"
+              },
+              "purpose": {
+                "type": "string"
+              },
+              "domain_type": {
+                "type": "string",
+                "enum": [
+                  "list_search",
+                  "detail",
+                  "chart_analysis",
+                  "form_workbench",
+                  "task_status",
+                  "result_report",
+                  "assistant_knowledge",
+                  "settings_admin",
+                  "direct_only",
+                  "unknown"
+                ]
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "account_permission_assumption": {
+          "type": "string"
+        },
+        "storage_state_path": {
+          "type": "string"
+        },
+        "browser": {
+          "type": "string",
+          "enum": [
+            "firefox",
+            "chromium",
+            "webkit"
+          ]
+        },
+        "viewport": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "actions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allowed_classes",
+        "forbidden_classes"
+      ],
+      "properties": {
+        "allowed_classes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "read_only_safe",
+              "query_safe",
+              "validation_only"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "forbidden_classes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "submit",
+              "save",
+              "create",
+              "delete",
+              "download",
+              "upload",
+              "logout",
+              "payment",
+              "destructive",
+              "long_running_task"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "policy_path": {
+          "type": "string",
+          "default": "policies/interaction-safety.json"
+        },
+        "explicit_user_authorizations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_dir",
+        "stale_artifact_policy"
+      ],
+      "properties": {
+        "artifact_dir": {
+          "type": "string"
+        },
+        "stale_artifact_policy": {
+          "type": "string",
+          "enum": [
+            "new_directory",
+            "intentional_recreate",
+            "labeled_reuse"
+          ]
+        },
+        "sensitive_artifact": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "depthRange": {
+      "type": "string",
+      "pattern": "^L0-L[0-6]$"
+    }
+  }
+}

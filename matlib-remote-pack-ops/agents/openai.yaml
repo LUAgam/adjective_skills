@@ -1,0 +1,4 @@
+interface:
+  display_name: "MatLib Remote Pack Ops"
+  short_description: "Sync, import, debug, and E2E-test MatLib packs."
+  default_prompt: "Use $matlib-remote-pack-ops to sync a topic runtime pack to the remote MatLib demo platform, preserve other topic packs, and run staged E2E validation."

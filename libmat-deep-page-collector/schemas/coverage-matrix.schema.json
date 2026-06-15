@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lib-mat.local/schemas/libmat-deep-page-collector/coverage-matrix.schema.json",
+  "title": "LibMat Deep Page Collector Coverage Matrix",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "rows"
+  ],
+  "properties": {
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "route_or_state",
+          "requested_layer",
+          "completed_layer",
+          "evidence",
+          "supported_claims"
+        ],
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "route_or_state": {
+            "type": "string"
+          },
+          "requested_layer": {
+            "$ref": "#/$defs/layer"
+          },
+          "completed_layer": {
+            "$ref": "#/$defs/layer"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "blocked_or_gaps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "supported_claims": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "layer": {
+      "type": "string",
+      "enum": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6"
+      ]
+    }
+  }
+}

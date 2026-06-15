@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lib-mat.local/schemas/libmat-deep-page-collector/layer-status.schema.json",
+  "title": "LibMat Deep Page Collector Layer Status",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mode",
+    "requested_depth",
+    "completed_depth",
+    "page_domains",
+    "blocked_layers",
+    "unsupported_claims"
+  ],
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "baseline_capture",
+        "targeted_deep_dive",
+        "demo_runtime_alignment"
+      ]
+    },
+    "requested_depth": {
+      "$ref": "#/$defs/depthRange"
+    },
+    "completed_depth": {
+      "$ref": "#/$defs/depthRange"
+    },
+    "page_domains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "route_or_url",
+          "requested_depth",
+          "completed_depth",
+          "supported_claims"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "route_or_url": {
+            "type": "string"
+          },
+          "requested_depth": {
+            "$ref": "#/$defs/depthRange"
+          },
+          "completed_depth": {
+            "$ref": "#/$defs/depthRange"
+          },
+          "supported_claims": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "route_layout_verified",
+                "page_structure_verified",
+                "control_configuration_verified",
+                "interaction_behavior_verified",
+                "data_content_verified",
+                "alignment_verified"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "artifact_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "gaps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "blocked_layers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/blockedLayer"
+      }
+    },
+    "unsupported_claims": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "review_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "depthRange": {
+      "type": "string",
+      "pattern": "^L0-L[0-6]$"
+    },
+    "blockedLayer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "layer",
+        "reason",
+        "impact"
+      ],
+      "properties": {
+        "layer": {
+          "type": "string",
+          "enum": [
+            "L0",
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "impact": {
+          "type": "string"
+        },
+        "recommended_followup": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

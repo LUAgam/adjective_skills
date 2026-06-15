@@ -1,0 +1,7 @@
+interface:
+  display_name: "Topic Runtime Pack Auditor"
+  short_description: "Audit and upgrade topic runtime packs"
+  default_prompt: "Use $topic-runtime-pack-auditor to audit this topic runtime pack and implement the required fixes."
+
+policy:
+  allow_implicit_invocation: true

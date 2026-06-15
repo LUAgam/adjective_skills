@@ -1,0 +1,456 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lib-mat.local/schemas/libmat-deep-page-collector/subagent-task.schema.json",
+  "title": "LibMat Codex Subagent Task",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "flow_id",
+    "assignment",
+    "inputs",
+    "bounds",
+    "outputs",
+    "acceptance"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+$"
+    },
+    "flow_id": {
+      "type": "string"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1
+    },
+    "max_attempts": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 2
+    },
+    "assignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "page_domain",
+        "task_type",
+        "requested_layers"
+      ],
+      "properties": {
+        "page_domain": {
+          "type": "string"
+        },
+        "component_domain": {
+          "type": "string"
+        },
+        "task_type": {
+          "type": "string",
+          "enum": [
+            "page_domain_deep_collect",
+            "component_inventory",
+            "state_differentiated_filter_control",
+            "dropdown_inventory",
+            "icon_drilldown_probe",
+            "chart_viewer_collect",
+            "component_domain_l5_state_differentiated_filter_control",
+            "component_domain_l5_chart_or_visual_analysis",
+            "component_domain_l5_latent_interaction",
+            "content_sample",
+            "runtime_target_collect",
+            "alignment_visual",
+            "alignment_interaction",
+            "alignment_data",
+            "alignment_protocol",
+            "artifact_quality_review"
+          ]
+        },
+        "requested_layers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "L2",
+              "L3",
+              "L4",
+              "L5",
+              "L6"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "component_type": {
+          "type": "string",
+          "enum": [
+            "standard_filter_control",
+            "state_differentiated_filter_control",
+            "dependent_filter_control",
+            "latent_interaction_component",
+            "chart_or_visual_analysis",
+            "chart_or_visualization",
+            "viewer_or_iframe",
+            "iframe_viewer_editor",
+            "dialog_or_drawer",
+            "dialog_drawer_popover",
+            "dense_table",
+            "dense_table_or_result_list",
+            "result_panel",
+            "form_or_workbench",
+            "task_status_or_result_panel",
+            "other"
+          ]
+        }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url_or_route",
+        "artifact_dir"
+      ],
+      "properties": {
+        "url_or_route": {
+          "type": "string"
+        },
+        "storage_state_path": {
+          "type": "string"
+        },
+        "baseline_artifact_dir": {
+          "type": "string"
+        },
+        "artifact_dir": {
+          "type": "string"
+        },
+        "seed_state_description": {
+          "type": "string"
+        },
+        "required_references": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "default": []
+        }
+      }
+    },
+    "worker_context": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "rule_summary": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "component_gates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "interaction_gates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "representative_probe_targets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "downstream_targets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "claim_caps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "retry_if_missing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allowed_action_classes",
+        "forbidden_action_classes"
+      ],
+      "properties": {
+        "allowed_action_classes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "read_only_safe",
+              "query_safe",
+              "validation_only"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "forbidden_action_classes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "safety_policy_path": {
+          "type": "string",
+          "default": "policies/interaction-safety.json"
+        },
+        "must_not_write": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "coverage-matrix.json",
+            "layer-status.json",
+            "flow-status.json",
+            "alignment/findings.json",
+            "final-report.md"
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "output_dir",
+        "required_files"
+      ],
+      "properties": {
+        "output_dir": {
+          "type": "string"
+        },
+        "required_files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "delegation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "type": "string",
+          "enum": [
+            "codex_session",
+            "builtin_subagent",
+            "none"
+          ],
+          "default": "codex_session"
+        },
+        "worker_skill": {
+          "type": "string",
+          "enum": [
+            "codex-session-worker-delegation",
+            "builtin_subagent",
+            "none"
+          ],
+          "default": "codex-session-worker-delegation"
+        },
+        "worker_type": {
+          "type": "string",
+          "enum": [
+            "codex_cli_session",
+            "builtin_subagent",
+            "none"
+          ],
+          "default": "codex_cli_session"
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 3600
+        }
+      }
+    },
+    "isolation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "default",
+            "strict",
+            "strict_plus"
+          ],
+          "default": "default"
+        },
+        "root_dir": {
+          "type": "string"
+        },
+        "workspace_policy": {
+          "type": "string",
+          "enum": [
+            "shared_repo",
+            "per_worker_worktree",
+            "per_worker_copy",
+            "per_worker_worktree_or_copy"
+          ]
+        },
+        "workspace_dir": {
+          "type": "string"
+        },
+        "output_dir": {
+          "type": "string"
+        },
+        "tmp_dir": {
+          "type": "string"
+        },
+        "browser_profile_dir": {
+          "type": "string"
+        },
+        "downloads_dir": {
+          "type": "string"
+        },
+        "storage_state_policy": {
+          "type": "string",
+          "enum": [
+            "none",
+            "copy",
+            "readonly_shared"
+          ]
+        },
+        "storage_state_copy": {
+          "type": "string"
+        },
+        "codex_home_policy": {
+          "type": "string",
+          "enum": [
+            "shared_default",
+            "per_worker_copy",
+            "per_worker_empty"
+          ],
+          "default": "shared_default"
+        },
+        "codex_home_dir": {
+          "type": "string"
+        },
+        "write_scope": {
+          "type": "string",
+          "enum": [
+            "output_dir_only"
+          ],
+          "default": "output_dir_only"
+        }
+      }
+    },
+    "archive": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "none",
+            "main_agent_verified_archive"
+          ],
+          "default": "none"
+        },
+        "main_artifact_subdir": {
+          "type": "string"
+        },
+        "archive_after_validation": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "criteria"
+      ],
+      "properties": {
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "subagent_fragment_exists",
+              "json_parseable",
+              "coverage_fragment_has_evidence",
+              "claims_have_evidence_paths",
+              "worker_workspace_isolated",
+              "output_dir_disjoint",
+              "storage_state_private_copy",
+              "evidence_paths_within_output_or_baseline",
+              "main_agent_verified_archive",
+              "dropdowns_expanded_or_gap_recorded",
+              "icons_probed_or_skip_recorded",
+              "state_control_inventory_complete",
+              "visual_groups_captured",
+              "behavior_probe_by_visual_group",
+              "effective_filter_payload_verified",
+              "effective_filter_payload_verified_or_gap_recorded",
+              "downstream_result_verified_or_gap_recorded",
+              "complex_regions_listed",
+              "component_task_references_or_needs_component_task_rows",
+              "greyed_state_not_inferred_from_style_only",
+              "state_control_inventory_complete",
+              "required_references_read",
+              "chart_container_inventory",
+              "chart_containers_captured",
+              "chart_controls_inventory",
+              "chart_controls_inventory_complete",
+              "analysis_dimensions_listed",
+              "data_payload_or_no_data_correspondence",
+              "interaction_capability_map",
+              "representative_hover_probe_or_classified_gap",
+              "representative_click_or_drill_probe_or_classified_noop",
+              "coordinate_target_derivation_recorded",
+              "hit_confidence_recorded",
+              "affordance_escalation_or_claim_cap_recorded",
+              "container_probe_not_used_for_no_drilldown",
+              "downstream_delta_or_noop_verified",
+              "safe_chart_mode_probe_or_gap_recorded",
+              "canvas_or_svg_evidence_present",
+              "no_data_states_recorded",
+              "skipped_actions_have_reason",
+              "no_global_file_writes",
+              "summary_present"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "worker_instructions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "retry_reason": {
+      "type": "string"
+    }
+  }
+}

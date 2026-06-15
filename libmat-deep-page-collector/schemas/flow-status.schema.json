@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lib-mat.local/schemas/libmat-deep-page-collector/flow-status.schema.json",
+  "title": "LibMat Codex Flow Status",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "flow_id",
+    "orchestration_mode",
+    "status",
+    "steps",
+    "subagent_tasks",
+    "transitions"
+  ],
+  "properties": {
+    "flow_id": {
+      "type": "string"
+    },
+    "orchestration_mode": {
+      "type": "string",
+      "enum": [
+        "main_agent_only",
+        "subagent_backed",
+        "sequential_fallback"
+      ]
+    },
+    "delegation_backend": {
+      "type": "string",
+      "enum": [
+        "codex_session",
+        "builtin_subagent",
+        "none"
+      ],
+      "default": "codex_session"
+    },
+    "worker_skill": {
+      "type": "string",
+      "enum": [
+        "codex-session-worker-delegation",
+        "builtin_subagent",
+        "none"
+      ],
+      "default": "codex-session-worker-delegation"
+    },
+    "worker_timeout_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 3600
+    },
+    "orchestration_reason": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "discovering",
+        "collecting",
+        "merging",
+        "completed",
+        "blocked"
+      ]
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "baseline_captured",
+              "delegated",
+              "accepted",
+              "retrying",
+              "blocked",
+              "skipped"
+            ]
+          },
+          "stable_url": {
+            "type": "string"
+          },
+          "artifact_dir": {
+            "type": "string"
+          },
+          "completed_depth": {
+            "type": "string",
+            "pattern": "^L0-L[0-6]$"
+          },
+          "gaps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "subagent_tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task_id",
+          "status",
+          "attempt"
+        ],
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "accepted",
+              "retry_required",
+              "blocked",
+              "failed"
+            ]
+          },
+          "attempt": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max_attempts": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 2
+          },
+          "task_path": {
+            "type": "string"
+          },
+          "fragment_path": {
+            "type": "string"
+          },
+          "worker_session_path": {
+            "type": "string"
+          },
+          "worker_validation_path": {
+            "type": "string"
+          },
+          "worker_session_id": {
+            "type": "string"
+          },
+          "worker_timeout_seconds": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "failure_reason": {
+            "type": "string"
+          },
+          "retry_task_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to",
+          "status"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "discovered",
+              "verified",
+              "blocked",
+              "unverified_gap"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "global_gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

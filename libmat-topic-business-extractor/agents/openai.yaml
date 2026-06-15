@@ -1,0 +1,4 @@
+interface:
+  display_name: "LibMat Topic Business Extractor"
+  short_description: "Orchestrate isolated workers to turn LibMat evidence into actor workflows and UI specs"
+  default_prompt: "Use $libmat-topic-business-extractor after libmat-deep-page-collector has already produced evidence. Do not recollect pages. Main agent should only scope, build evidence index, write task packets, launch isolated codex-session workers, validate fragments, merge outputs, and report quality. Delegate concrete work to page-fact, component-contract, resource-semantics, variant-difference, actor-workflow-synthesizer, and quality-auditor workers. Require independent worker directories, explicit read paths, evidence paths for every claim, typed workflow edges, role-specific operation_workflow, and HTML/JSON final outputs."

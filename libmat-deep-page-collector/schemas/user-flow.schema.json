@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lib-mat.local/schemas/libmat-deep-page-collector/user-flow.schema.json",
+  "title": "LibMat Codex User Flow",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "flow_id",
+    "requested_depth",
+    "mode",
+    "start",
+    "steps"
+  ],
+  "properties": {
+    "flow_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+$"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "baseline_capture",
+        "targeted_deep_dive",
+        "demo_runtime_alignment"
+      ]
+    },
+    "requested_depth": {
+      "type": "string",
+      "pattern": "^L0-L[0-6]$"
+    },
+    "start": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url_or_route"
+      ],
+      "properties": {
+        "url_or_route": {
+          "type": "string"
+        },
+        "storage_state_path": {
+          "type": "string"
+        },
+        "account_permission_assumption": {
+          "type": "string"
+        }
+      }
+    },
+    "safety_policy_path": {
+      "type": "string",
+      "default": "policies/interaction-safety.json"
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "collect"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "url_or_route": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string",
+            "description": "Stable upstream step output or transition reference, such as search_page.safe_detail_link."
+          },
+          "page_domain": {
+            "type": "string"
+          },
+          "domain_type": {
+            "type": "string",
+            "enum": [
+              "list_search",
+              "detail",
+              "chart_analysis",
+              "form_workbench",
+              "task_status",
+              "result_report",
+              "assistant_knowledge",
+              "settings_admin",
+              "direct_only",
+              "comparison_target",
+              "unknown"
+            ]
+          },
+          "collect": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "enum": [
+                "baseline",
+                "page_inventory",
+                "controls",
+                "dropdowns",
+                "filters",
+                "pagination",
+                "tabs",
+                "dialogs",
+                "drawers",
+                "icons",
+                "hover",
+                "drilldowns",
+                "charts",
+                "viewer",
+                "iframe",
+                "table_rows",
+                "detail_links",
+                "result_states",
+                "api_to_ui",
+                "runtime_target",
+                "alignment_visual",
+                "alignment_interaction",
+                "alignment_data",
+                "alignment_protocol"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "requested_depth": {
+            "type": "string",
+            "pattern": "^L0-L[0-6]$"
+          },
+          "transitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "to"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "click",
+                    "click_first_safe_detail_link",
+                    "open_known_url",
+                    "reuse_seed_url",
+                    "read_from_task_list",
+                    "none"
+                  ]
+                },
+                "selector_or_ref": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                },
+                "safe_action_class": {
+                  "type": "string",
+                  "enum": [
+                    "read_only_safe",
+                    "query_safe",
+                    "validation_only"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "comparison_target": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "none",
+            "prior_capture",
+            "original_system",
+            "generated_artifact",
+            "demo_html",
+            "runtime_ui",
+            "component_implementation",
+            "runtime_pack"
+          ]
+        },
+        "path_or_url": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

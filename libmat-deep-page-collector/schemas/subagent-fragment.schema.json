@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lib-mat.local/schemas/libmat-deep-page-collector/subagent-fragment.schema.json",
+  "title": "LibMat Codex Subagent Fragment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "status",
+    "completed_layers",
+    "evidence",
+    "coverage_rows",
+    "claims",
+    "gaps"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "accepted",
+        "incomplete",
+        "blocked",
+        "failed"
+      ]
+    },
+    "completed_layers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "L2",
+          "L3",
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "coverage_rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "route_or_state",
+          "requested_layer",
+          "completed_layer",
+          "evidence",
+          "supported_claims"
+        ],
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "route_or_state": {
+            "type": "string"
+          },
+          "requested_layer": {
+            "type": "string",
+            "enum": [
+              "L2",
+              "L3",
+              "L4",
+              "L5",
+              "L6"
+            ]
+          },
+          "completed_layer": {
+            "type": "string",
+            "enum": [
+              "L1",
+              "L2",
+              "L3",
+              "L4",
+              "L5",
+              "L6"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "blocked_or_gaps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "supported_claims": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim",
+          "evidence"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "evidence_label": {
+            "type": "string",
+            "enum": [
+              "confirmed_browser",
+              "confirmed_network",
+              "confirmed_bundle",
+              "inferred",
+              "unverified_gap"
+            ]
+          }
+        }
+      }
+    },
+    "skipped_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label_or_selector",
+          "reason"
+        ],
+        "properties": {
+          "label_or_selector": {
+            "type": "string"
+          },
+          "surrounding_context": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary_path": {
+      "type": "string"
+    }
+  }
+}

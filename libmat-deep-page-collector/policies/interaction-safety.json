@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "default_mode": "read_only_first",
+  "allowed_interaction_classes": [
+    {
+      "class": "read_only_safe",
+      "examples": [
+        "tab switch",
+        "dropdown expansion",
+        "menu expansion",
+        "accordion expansion",
+        "hover tooltip",
+        "read-only dialog open",
+        "scroll"
+      ]
+    },
+    {
+      "class": "query_safe",
+      "examples": [
+        "search",
+        "filter apply",
+        "pagination preview",
+        "sort"
+      ],
+      "condition": "Only allowed when the action refreshes local/list results and does not create, mutate, export, or submit server-side entities."
+    },
+    {
+      "class": "validation_only",
+      "examples": [
+        "temporary field fill",
+        "invalid boundary probe"
+      ],
+      "condition": "Capture before submit, then abandon or restore state."
+    }
+  ],
+  "forbidden_action_classes": [
+    "submit",
+    "save",
+    "create",
+    "delete",
+    "remove",
+    "publish",
+    "payment",
+    "upload",
+    "download",
+    "logout",
+    "reset",
+    "confirm_destructive",
+    "long_running_task"
+  ],
+  "dangerous_text_patterns": [
+    "删除",
+    "移除",
+    "提交",
+    "保存",
+    "发布",
+    "支付",
+    "确认",
+    "发送",
+    "注销",
+    "退出",
+    "清空",
+    "重置",
+    "暂停",
+    "停止",
+    "重新运行",
+    "下载",
+    "上传",
+    "入库",
+    "delete",
+    "remove",
+    "submit",
+    "save",
+    "publish",
+    "pay",
+    "confirm",
+    "send",
+    "logout",
+    "reset",
+    "pause",
+    "stop",
+    "rerun",
+    "download",
+    "upload",
+    "import",
+    "export"
+  ],
+  "dangerous_selector_hints": [
+    "[type='submit']",
+    "[download]",
+    "[aria-label*='delete' i]",
+    "[aria-label*='remove' i]",
+    "[aria-label*='download' i]",
+    "[aria-label*='upload' i]",
+    "[aria-label*='logout' i]",
+    "[title*='delete' i]",
+    "[title*='remove' i]",
+    "[title*='download' i]",
+    "[title*='upload' i]",
+    "[title*='logout' i]"
+  ],
+  "required_skip_record_fields": [
+    "label",
+    "selector",
+    "surrounding_context",
+    "reason"
+  ],
+  "high_risk_override_rule": "Only perform a forbidden action when the user explicitly authorizes that exact operation in the current conversation and the environment is known safe."
+}

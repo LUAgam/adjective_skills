@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Session Worker Delegation"
+  short_description: "Run task-packet workers in Codex sessions"
+  default_prompt: "Use $codex-session-worker-delegation to run bounded task packets in fresh Codex CLI worker sessions. Pass all worker context through files, give every worker a disjoint output directory, validate fragments before merge, retry with a fresh session, and when isolation.mode=strict launch from the per-worker workspace/output root while leaving main-agent archiving and global merges to the main agent."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Session Runtime Test"
+  short_description: "Run runtime skill tests through explicit Codex session resume."
+  default_prompt: "Use codex-session-runtime-test to run a step 01 to step 02 live runtime resume test with an explicit session id."
